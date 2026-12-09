@@ -1,90 +1,106 @@
-# Ariús Bar e Petiscaria — Dashboard Analítico
+# Ariús Bar e Petiscaria — Dashboard Analítico de Vendas
 
-Dashboard interativo desenvolvido como projeto da disciplina **Visualização de Dados**, do curso de Ciência de Dados para Negócios da Universidade Federal da Paraíba (UFPB).
+Aplicação interativa desenvolvida em **Python**, utilizando **Dash, Pandas e Plotly**, para visualização e análise dos dados de vendas do Ariús Bar e Petiscaria, localizado no Arius Campestre Club, em São José de Piranhas — PB.
 
-O projeto tem como objetivo transformar os dados de vendas do Ariús Bar e Petiscaria em informações visuais e indicadores que auxiliem na análise do desempenho comercial e no apoio à tomada de decisões.
+O projeto foi desenvolvido como parte da disciplina **Visualização de Dados (PSAE00218)**, do curso de Ciência de Dados para Negócios da Universidade Federal da Paraíba (UFPB).
 
 ## Aplicação publicada
 
 **Acesse o dashboard:**  
 https://arius-bar-projeto.onrender.com/
 
-A aplicação está hospedada na plataforma Render.
-
 ## Sobre o projeto
 
-O dashboard foi desenvolvido a partir de uma base de dados de vendas extraída do sistema One Click ERP, contemplando registros do período de **09/07/2026 a 01/11/2026**.
+O objetivo do projeto é transformar os registros de vendas do estabelecimento em informações visuais e interativas que auxiliem a gestão na compreensão do desempenho comercial.
 
-A base utilizada possui 9.522 registros e informações relacionadas a produtos, categorias, quantidades comercializadas, valores de venda e custos.
+A aplicação permite explorar o histórico de vendas, acompanhar o desempenho dos domingos em relação a uma meta estabelecida, identificar produtos de destaque e comparar cenários hipotéticos.
 
-A solução permite explorar os dados de maneira interativa, acompanhar indicadores e analisar o comportamento das vendas em diferentes períodos.
-
-## Funcionalidades
-
-O dashboard está organizado em páginas e recursos que permitem:
-
-- **Visão geral:** apresentação dos principais indicadores e informações sobre o desempenho do estabelecimento.
-- **Análise de produtos:** exploração do desempenho dos produtos, comparações e rankings de vendas.
-- **Detalhamento de produtos:** visualização de informações específicas de cada produto.
-- **Análise de metas aos domingos:** acompanhamento do desempenho em relação a uma meta configurável.
-- **Simulação de cenários:** exploração de possibilidades para análise de vendas.
-- **Metodologia:** apresentação dos procedimentos de tratamento, preparação e análise dos dados.
-
-### Recursos de interação
-
-- Filtros por período, categoria e produto.
-- Atualização dinâmica dos indicadores e gráficos.
-- Navegação entre as páginas do dashboard.
-- Persistência dos filtros por meio da URL.
-- Tratamento de situações em que os filtros não retornam registros.
+A solução foi desenvolvida considerando as necessidades de análise da proprietária do estabelecimento, buscando tornar a consulta aos dados mais acessível e facilitar a interpretação dos resultados.
 
 ## Tecnologias utilizadas
 
-| Tecnologia | Aplicação |
+| Tecnologia | Aplicação no projeto |
 |---|---|
-| Python | Linguagem principal |
-| Dash | Desenvolvimento da aplicação web |
-| Pandas | Manipulação e tratamento dos dados |
+| Python | Linguagem principal de desenvolvimento |
+| Dash | Construção da aplicação web interativa |
+| Pandas | Carregamento, preparação e manipulação dos dados |
 | Plotly | Construção dos gráficos interativos |
-| HTML e CSS | Estrutura e estilização da interface |
-| Gunicorn | Servidor de aplicação para hospedagem |
-| Render | Hospedagem e publicação do dashboard |
+| HTML e CSS | Organização e apresentação da interface |
 | Git e GitHub | Versionamento e armazenamento do código |
+| Render | Hospedagem da aplicação |
 
-## Estrutura do projeto
+## Funcionalidades
 
-```text
-Ari-s-Bar---Projeto-V.D/
-│
-├── app/
-│   └── app.py
-│
-├── dados/
-│   ├── base_arius_original.csv
-│   └── ...
-│
-├── indicadores/
-│   └── ...
-│
-├── requirements.txt
-│
-└── README.md
-```
+### 1. Visão geral
+- Apresentação dos principais indicadores de vendas.
+- Filtros por período, categoria e produto.
+- Atualização dos indicadores conforme os filtros selecionados.
+- Acompanhamento da meta de faturamento aos domingos.
+- Textos interpretativos que contextualizam os resultados.
 
-*Observação: a estrutura acima apresenta os principais diretórios e arquivos do projeto.*
+### 2. Análise de produtos
+- Comparação histórica de produtos.
+- Rankings de produtos por faturamento e quantidade registrada.
+- Identificação dos produtos de maior e menor destaque.
+- Acesso a uma página de detalhamento individual dos produtos.
+- Simulação de cenários alternativos de vendas.
 
-## Como executar localmente
+### 3. Detalhamento de produtos
+- Consulta às informações consolidadas de um produto.
+- Visualização de indicadores associados ao produto selecionado.
+- Identificação de registros e datas relacionados.
+
+### 4. Metodologia
+- Apresentação da origem dos dados.
+- Explicação dos indicadores utilizados.
+- Descrição das regras de tratamento e análise.
+- Registro das limitações metodológicas da aplicação.
+
+## Fonte de dados
+
+A base utilizada foi obtida por meio de uma exportação do sistema de gestão **One Click ERP**.
+
+Principais características da base analisada:
+
+- **Quantidade de registros:** 9.522 linhas.
+- **Período analisado:** 09/07/2026 a 01/11/2026.
+- **Formato original:** CSV.
+- **Unidade de análise:** registros de vendas de mercadorias.
+
+Os dados passam por procedimentos de carregamento, conversão de tipos e preparação antes de serem utilizados nos indicadores e gráficos.
+
+## Estrutura analítica
+
+A aplicação utiliza indicadores e funções específicas para organizar as análises, incluindo:
+
+- Receita atribuída ao restaurante.
+- Quantidade de registros.
+- Quantidade de produtos distintos.
+- Desempenho de vendas aos domingos.
+- Comparação histórica de produtos.
+- Rankings individuais.
+- Simulações de cenários.
+
+Os resultados são apresentados de acordo com as regras metodológicas implementadas na aplicação.
+
+## Como executar o projeto localmente
+
+### Pré-requisitos
+
+- Python instalado.
+- Git instalado.
+- Editor de código, como Visual Studio Code.
 
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/Marinaisa71/Ari-s-Bar---Projeto-V.D.git
+git clone https://github.com/Marinaisa71/arius_bar_projeto.git
 ```
 
 ### 2. Acessar a pasta do projeto
 
 ```bash
-cd Ari-s-Bar---Projeto-V.D
+cd arius_bar_projeto
 ```
 
 ### 3. Criar um ambiente virtual
@@ -101,6 +117,12 @@ No Windows:
 venv\Scripts\activate
 ```
 
+No Linux ou macOS:
+
+```bash
+source venv/bin/activate
+```
+
 ### 5. Instalar as dependências
 
 ```bash
@@ -115,51 +137,56 @@ python app/app.py
 
 Após iniciar o servidor, acesse o endereço local indicado no terminal, normalmente:
 
+```text
 http://127.0.0.1:8050/
+```
 
-## Dados utilizados
+## Hospedagem
 
-A aplicação utiliza uma base de dados em formato CSV, obtida a partir do sistema One Click ERP.
+A aplicação está hospedada na plataforma Render e pode ser acessada publicamente pelo endereço:
 
-Os dados passaram por procedimentos de preparação e tratamento, incluindo:
+https://arius-bar-projeto.onrender.com/
 
-- Leitura e organização dos registros.
-- Conversão de datas e valores numéricos.
-- Tratamento de inconsistências.
-- Padronização de informações.
-- Preparação das variáveis utilizadas nos indicadores e visualizações.
+O deploy está vinculado ao repositório do GitHub.
 
-Os resultados apresentados dependem da base disponibilizada e dos filtros selecionados pelo usuário.
+## Avaliação externa
 
-## Avaliação e validação
+Durante a etapa de validação, a aplicação foi avaliada por Isaac, que conseguiu concluir a tarefa proposta.
 
-Durante o desenvolvimento, foram realizados testes de funcionamento, navegação, filtros, atualização dos indicadores e comportamento da aplicação em diferentes situações.
+A avaliação resultou em uma sugestão de melhoria relacionada à nomenclatura dos gráficos, com o objetivo de tornar a interpretação mais clara. A equipe incorporou essa sugestão e realizou as alterações recomendadas.
 
-Também foi realizada uma avaliação externa por Isaac, que conseguiu executar a tarefa proposta e sugeriu alterações nos títulos dos gráficos para facilitar a interpretação das informações. A equipe incorporou essa sugestão à aplicação.
+## Limitações do projeto
 
-## Limitações e considerações
+Apesar das funcionalidades implementadas, algumas limitações devem ser consideradas:
 
-O dashboard foi desenvolvido como uma ferramenta analítica para exploração dos dados disponíveis.
+- A atualização dos dados depende de uma nova exportação do sistema ERP e da atualização do arquivo CSV.
+- A aplicação não possui integração automática com o One Click ERP.
+- As quantidades fracionárias são preservadas conforme aparecem na base, sem aplicação de rateio.
+- A origem de algumas quantidades fracionárias não foi confirmada.
+- Os indicadores de faturamento não representam necessariamente lucro, pois não contemplam todos os componentes de custos e despesas.
+- As simulações representam cenários hipotéticos e não previsões garantidas de vendas.
 
-É importante considerar que:
-
-- Os resultados dependem da qualidade e atualização da base de dados.
-- A aplicação utiliza uma base CSV, sem integração automática com o sistema de origem.
-- As simulações possuem caráter exploratório e não representam garantias de resultados futuros.
-- A ferramenta não substitui a análise gerencial nem a validação das informações antes de decisões operacionais.
+Portanto, a aplicação deve ser utilizada como ferramenta de apoio à análise e à tomada de decisão, considerando as limitações dos dados disponíveis.
 
 ## Equipe
 
-**Desenvolvimento:**
-- Iasmin Vieira de Lima
-- Marina Isabel de Assis Moraes Andrade
+Projeto desenvolvido por:
 
-**Instituição:** Universidade Federal da Paraíba (UFPB)  
-**Curso:** Ciência de Dados para Negócios  
-**Disciplina:** Visualização de Dados  
-**Projeto:** Ariús Bar e Petiscaria  
-**Ano:** 2026
+- **Iasmin Vieira de Lima**
+- **Marina Isabel de Assis Moraes Andrade**
+
+Universidade Federal da Paraíba — UFPB  
+Ciência de Dados para Negócios  
+Disciplina: Visualização de Dados (PSAE00218)  
+Professor: Jorge Henrique Norões Viana
+
+## Demonstração
+
+Vídeo de apresentação e demonstração da aplicação:
+
+https://drive.google.com/file/d/1xU6kEAPXF3rpdjh5AI0tU5zSsDGzAttu/view?usp=sharing
 
 ---
 
-Desenvolvido como projeto acadêmico, com foco na aplicação de técnicas de visualização e análise de dados para apoio à tomada de decisões.
+**Ariús Bar e Petiscaria — Dashboard Analítico de Vendas**  
+Projeto acadêmico desenvolvido em 2026.
