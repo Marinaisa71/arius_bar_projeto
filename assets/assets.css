@@ -1,0 +1,258 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Menu lateral */
+
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    min-height: 100vh;
+    background-color: #171717;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 0;
+    box-sizing: border-box;
+    z-index: 1000;
+    overflow-y: auto;
+    transition: transform 0.3s ease-in-out;
+}
+
+.menu-link {
+    display: block;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 16px 20px;
+    margin: 5px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.menu-link:hover,
+.menu-link:focus {
+    background-color: #B5121B;
+    color: #FFFFFF;
+}
+
+/* Estrutura principal */
+
+.app-shell {
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.conteudo-app {
+    margin-left: 230px;
+    padding: 40px;
+    background-color: #F1F1F1;
+    min-height: 100vh;
+    width: calc(100% - 230px);
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    transition: margin-left 0.25s ease;
+}
+
+/* Botão do menu */
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background-color: #B5121B;
+    color: #FFFFFF;
+    font-size: 25px;
+    width: 44px;
+    height: 44px;
+    border-radius: 7px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1200;
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus {
+    background-color: #8F0E16;
+    color: #FFFFFF;
+}
+
+/* Painel de filtros */
+
+.painel-filtros {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.5fr;
+    gap: 22px;
+    align-items: start;
+    background-color: #FFFFFF;
+    padding: 24px;
+    border-radius: 8px;
+    border: 1px solid #E5E5E5;
+    margin-top: 20px;
+    margin-bottom: 25px;
+    box-sizing: border-box;
+}
+
+.filtro-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    width: 100%;
+}
+
+.filtro-label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    color: #171717;
+    min-height: 18px;
+}
+
+.filtro-periodo .DateRangePicker {
+    width: 100%;
+}
+
+.filtro-periodo .DateRangePickerInput {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.filtro-periodo .DateInput {
+    width: 50%;
+}
+
+.filtro-periodo .DateInput_input {
+    font-size: 13px;
+    padding: 9px 6px;
+    text-align: center;
+}
+
+.filtro-item .Select,
+.filtro-item .Select-control {
+    width: 100%;
+}
+
+/* Identidade visual do seletor de meta */
+
+.rc-slider-track {
+    background-color: #B5121B !important;
+}
+
+.rc-slider-handle {
+    border-color: #B5121B !important;
+    background-color: #FFFFFF !important;
+    box-shadow: 0 0 0 2px rgba(181, 18, 26, 0.68) !important;
+}
+
+.rc-slider-handle:hover,
+.rc-slider-handle:focus,
+.rc-slider-handle-dragging {
+    border-color: #B5121B !important;
+    box-shadow: 0 0 0 4px rgba(181, 18, 26, 0.68) !important;
+}
+
+.rc-slider-dot-active {
+    border-color: #B5121B !important;
+}
+
+/* Telas médias */
+
+@media (max-width: 1000px) {
+    .painel-filtros {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Celulares e tablets */
+
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: flex;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        right: auto;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: auto;
+        width: 250px;
+        max-width: 85vw;
+        height: 100vh;
+        transform: translateX(-100%);
+        box-shadow: none;
+        overflow-y: auto;
+        z-index: 1100;
+    }
+
+    .sidebar.sidebar-open {
+        transform: translateX(0);
+        box-shadow: 5px 0 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .conteudo-app {
+        margin-left: 0;
+        width: 100%;
+        padding: 75px 18px 25px;
+        box-sizing: border-box;
+    }
+
+    .painel-filtros {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 18px;
+    }
+
+    #cartoes-principais {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Celulares estreitos */
+
+@media (max-width: 400px) {
+
+    .conteudo-app {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .painel-filtros {
+        padding: 14px;
+    }
+
+    .menu-toggle {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-toggle-open {
+        left: 260px !important;
+        right: auto !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #graficos-faturamento,
+    #graficos-quantidade {
+        grid-template-columns: 1fr !important;
+    }
+}
