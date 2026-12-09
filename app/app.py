@@ -38,6 +38,7 @@ app = Dash(
     )
 )
 
+server = app.server
 
 df = carregarBase()
 
